@@ -94,5 +94,17 @@
     "description": "Design creative visuals using Canva tools for social media, presentations, posters, and branding essentials with style.",
     "image": "https://i.ibb.co.com/FLB4xkYL/image.png",
     "category": "Design"
+  },
+    {
+    "skillId": 9,
+    "skillName": "Python Coding Basics",
+    "providerName": "Kevin Smith",
+    "providerEmail": "kevin@skillswap.com",
+    "price": 30,
+    "rating": 4.8,
+    "slotsAvailable": 5,
+    "description": "Master Python programming through easy explanations, code examples, and small projects built for complete beginners.",
+    "image": "https://i.ibb.co.com/3y27yxn1/image.png",
+    "category": "Programming"
   }
 ]
