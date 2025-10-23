@@ -1,2 +1,16 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap");
+
+* {
+  font-family: "Noto Sans", sans-serif;
+}
+
 @import "tailwindcss";
 @plugin "daisyui";
+
+
+
+ .active {
+  background-color: #002855; 
+  color: white;
+  font-weight: bold;
+}
