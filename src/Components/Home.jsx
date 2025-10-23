@@ -1,11 +1,15 @@
-import React from 'react';
+import React from "react";
+import HeroSwiper from "./HeroSwiper";
+// import { useLoaderData } from "react-router";
 
 const Home = () => {
-    return (
-        <div>
-            <h1>This is home</h1>
-        </div>
-    );
+//   const skills = useLoaderData();
+
+  return (
+    <div>
+      <HeroSwiper></HeroSwiper>
+    </div>
+  );
 };
 
 export default Home;

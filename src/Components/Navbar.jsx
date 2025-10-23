@@ -39,7 +39,7 @@ const Navbar = () => {
           <Link to="/login" className="btn text-black">
             Login
           </Link>
-          <Link to="/register" className="btn bg-[#002855] text-white text-md">
+          <Link to="/register" className="btn bg-[#464098] text-white text-md">
             Register
           </Link>
         </div>
