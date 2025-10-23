@@ -3,6 +3,7 @@ import Footer from "../Components/Footer";
 import { useLoaderData, useParams } from "react-router";
 import SkillsDetailsCard from "./SkillsDetailsCard";
 import { useEffect, useState } from "react";
+import ScrollToTop from "../Components/ScrollToTop";
 
 const SkillDetails = () => {
   const [allSkill, setAllSkills] = useState([]);
@@ -17,6 +18,7 @@ const SkillDetails = () => {
 
   return (
     <div>
+      <ScrollToTop />
       <Navbar></Navbar>
       <SkillsDetailsCard allSkill={allSkill}></SkillsDetailsCard>
       <Footer></Footer>
