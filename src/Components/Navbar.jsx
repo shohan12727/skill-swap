@@ -62,9 +62,18 @@ const Navbar = () => {
           </div>
           <ul
             tabIndex="-1"
-            className="menu menu-sm dropdown-content bg-base-100 rounded-box mt-11 w-52 p-2 shadow"
+            className="menu menu-sm dropdown-content bg-base-100 rounded-box mt-11 w-52 p-2 shadow animate__fadeInDown"
           >
             {links}
+            <Link to="/login" className="btn text-black">
+              Login
+            </Link>
+            <Link
+              to="/register"
+              className="btn bg-[#464098] text-white text-md"
+            >
+              Register
+            </Link>
           </ul>
         </div>
       </div>

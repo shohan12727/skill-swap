@@ -6,7 +6,7 @@
 
 @import "tailwindcss";
 @plugin "daisyui";
-
+@import 'animate.css';
 
 
  .active {

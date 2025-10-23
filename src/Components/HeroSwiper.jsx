@@ -3,7 +3,7 @@ import React from "react";
 const HeroSwiper = () => {
   return (
     <>
-      <h1 className="text-3xl sm:text-4xl font-extrabold text-center mt-6 drop-shadow-lg">
+      <h1 className="text-3xl sm:text-4xl font-extrabold text-center mt-6 drop-shadow-lg animate__animated animate__flipInX">
         Featured Skills
         <span className="block w-70 h-1 bg-[#002855] mx-auto mt-2 rounded"></span>
       </h1>
@@ -11,18 +11,15 @@ const HeroSwiper = () => {
       <div className="carousel w-full my-5">
         <div id="slide1" className="carousel-item relative w-full flex gap-2">
           <img
-           src="https://i.ibb.co/1tyhxRXv/image.png"
-           
+            src="https://i.ibb.co/1tyhxRXv/image.png"
             className="w-full sm:w-1/3 h-60 object-cover rounded-lg"
           />
           <img
-           src="https://i.ibb.co/3y27yxn1/image.png"
-          
+            src="https://i.ibb.co/3y27yxn1/image.png"
             className="hidden sm:block w-1/3 h-60 object-cover rounded-lg"
           />
           <img
             src="https://i.ibb.co/FLB4xkYL/image.png"
-          
             className="hidden sm:block w-1/3 h-60 object-cover rounded-lg"
           />
           <div className="absolute left-5 right-5 top-1/2 flex -translate-y-1/2 justify-between">
@@ -41,7 +38,7 @@ const HeroSwiper = () => {
             className="w-full sm:w-1/3 h-60 object-cover rounded-lg"
           />
           <img
-              src="https://i.ibb.co.com/nsN57GDy/image.png"
+            src="https://i.ibb.co.com/nsN57GDy/image.png"
             className="hidden sm:block w-1/3 h-60 object-cover rounded-lg"
           />
           <img
