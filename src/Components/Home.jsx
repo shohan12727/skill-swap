@@ -21,8 +21,6 @@ const Home = () => {
             skills like coding, yoga, or guitar with ratings and connections.
           </p>
         </div>
-
-        {/* Replace the grid with AnimatedCardList */}
         <AnimatedCardList items={skills} animationType="slideUp">
           {(skill) => <Skills key={skill.skillId} skill={skill} />}
         </AnimatedCardList>

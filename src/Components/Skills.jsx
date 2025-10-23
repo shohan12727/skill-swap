@@ -1,9 +1,10 @@
 import React from "react";
 import { Star, Mail, DollarSign, Clock } from "lucide-react";
+import { Link } from "react-router";
 
 const Skills = ({ skill }) => {
   const {
-    // skillId,
+    skillId,
     skillName,
     providerName,
     providerEmail,
@@ -16,7 +17,7 @@ const Skills = ({ skill }) => {
   } = skill;
 
   return (
-    <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+    <div className= "bg-white rounded-xl shadow-lg overflow-hidden">
       <div className="relative h-48 ">
         {
           <img
@@ -24,7 +25,6 @@ const Skills = ({ skill }) => {
             alt={skillName}
             className="w-full h-full object-cover"
           />
-       
         }
         <div className="absolute top-3 right-3 bg-white px-3 py-1 rounded-full text-sm font-semibold text-gray-700">
           {category}
@@ -32,7 +32,6 @@ const Skills = ({ skill }) => {
       </div>
 
       <div className="p-6">
-    
         <div className="flex justify-between items-start mb-3">
           <h3 className="text-xl font-bold text-gray-800 flex-1">
             {skillName}
@@ -45,7 +44,6 @@ const Skills = ({ skill }) => {
           </div>
         </div>
 
-       
         <p className="text-gray-600 text-sm mb-4 line-clamp-3">{description}</p>
 
         <div className="mb-4 pb-4 border-b border-gray-200">
@@ -71,10 +69,12 @@ const Skills = ({ skill }) => {
           </div>
         </div>
 
-      
-        <button className="w-full bg-[#002855] text-white font-semibold py-3 rounded-lg">
+        <Link
+          to={`/skills-details/${skillId}`}
+          className="w-full bg-[#002855] btn text-white font-semibold py-3 rounded-lg"
+        >
           View Details
-        </button>
+        </Link>
       </div>
     </div>
   );

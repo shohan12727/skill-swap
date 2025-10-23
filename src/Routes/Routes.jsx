@@ -5,6 +5,7 @@ import Home from "../Components/Home";
 import About from "../Components/About";
 import Login from "../Auth/Login";
 import Register from "../Auth/Register";
+import SkillDetails from "../Pages/SkillDetails";
 
 export const router = createBrowserRouter([
   {
@@ -30,5 +31,10 @@ export const router = createBrowserRouter([
   {
     path: "/register",
     Component: Register,
+  },
+  {
+    path: "/skills-details/:id",
+    Component: SkillDetails,
+    loader: () => fetch("/skills.json"),
   },
 ]);
