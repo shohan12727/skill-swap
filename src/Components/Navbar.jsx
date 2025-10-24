@@ -3,6 +3,7 @@ import logo from "../assets/logo.png";
 import { AuthContext } from "../Context/AuthContext";
 import { use } from "react";
 import toast, { Toaster } from "react-hot-toast";
+import userImg from "../assets/user.png";
 
 const Navbar = () => {
   const { logOut, user } = use(AuthContext);
@@ -51,6 +52,17 @@ const Navbar = () => {
 
       <div className="navbar-end">
         <div className="md:flex justify-center items-center gap-2 hidden">
+          <div className="relative inline-block group">
+            <img
+              className="w-12 rounded-full"
+              src={`${user ? user.photoURL : userImg}`}
+              alt="User"
+            />
+            <div className="absolute top-full mt-2 left-1/2 transform -translate-x-1/2 px-2 py-1 text-sm text-white bg-black rounded opacity-0 group-hover:opacity-100 transition-opacity">
+              {user ? user.displayName : "Guest"}
+            </div>
+          </div>
+
           {user ? (
             <button
               onClick={handleLogOut}

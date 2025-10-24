@@ -7,7 +7,7 @@ import toast, { Toaster } from "react-hot-toast";
 import { EyeIcon, EyeOffIcon } from "lucide-react";
 
 const Login = () => {
-  const { logIn, setUser } = use(AuthContext);
+  const { logIn, setUser, googleSignIn } = use(AuthContext);
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
 
@@ -32,6 +32,24 @@ const Login = () => {
       .catch((error) => {
         const errorMessage = error.message;
         toast.error(errorMessage);
+      });
+  };
+
+    const handleSignInWithGoogle = () => {
+    googleSignIn()
+      .then((result) => {
+        const user = result.user;
+        setUser(user);
+        toast.success(
+          `Welcome ${
+            user.displayName || "User"
+          }!`
+        );
+        navigate("/");
+      })
+      .catch((error) => {
+        const errorMessage = error.message;
+        toast.error(`Google sign-in failed: ${errorMessage}`);
       });
   };
 
@@ -92,7 +110,9 @@ const Login = () => {
               <hr className="grow border-t border-gray-300" />
             </div>
 
-            <button className="btn bg-white text-black border-[#e5e5e5] w-full">
+            <button 
+             onClick={handleSignInWithGoogle}
+            className="btn bg-white text-black border-[#e5e5e5] w-full">
               <svg
                 aria-label="Google logo"
                 width="16"
@@ -131,7 +151,7 @@ const Login = () => {
             </p>
           </div>
         </div>
-        <Toaster position="top-right" reverseOrder={false} />
+        <Toaster position="top-center" reverseOrder={false} />
       </div>
       <Footer />
     </>

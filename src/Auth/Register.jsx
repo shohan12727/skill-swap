@@ -7,7 +7,7 @@ import toast, { Toaster } from "react-hot-toast";
 import { EyeIcon, EyeOffIcon } from "lucide-react";
 
 const Register = () => {
-  const { createUser, setUser, googleSignIn } = use(AuthContext);
+  const { createUser, setUser, googleSignIn, userUpdate } = use(AuthContext);
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
 
@@ -17,11 +17,9 @@ const Register = () => {
     const photo = e.target.photo.value;
     const email = e.target.email.value;
     const password = e.target.password.value;
-    console.log(name, photo, email, password);
     // createUser hosche eikhane
 
     const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/;
-
     if (!passwordRegex.test(password)) {
       toast.error(
         "Password must be at least 6 characters long and include both uppercase and lowercase letters."
@@ -32,13 +30,16 @@ const Register = () => {
     createUser(email, password)
       .then((userCredential) => {
         const user = userCredential.user;
-        setUser(user);
-        console.log(user);
-        toast.success("Account created successfully!");
-        e.target.reset();
-        setTimeout(() => {
-          navigate("/");
-        }, 300);
+        userUpdate({ displayName: name, photoURL: photo })
+          .then(() => {
+            setUser({ ...user, displayName: name, photoURL: photo });
+            toast.success("Account created successfully!");
+            e.target.reset();
+            navigate("/");
+          })
+          .catch((error) => {
+            toast.error(error.message);
+          });
       })
       .catch((error) => {
         const errorMessage = error.message;
@@ -54,10 +55,7 @@ const Register = () => {
         toast.success(
           `Welcome ${
             user.displayName || "User"
-          }! Your account has been created with Google.`,
-          {
-            duration: 2000,
-          }
+          }!`
         );
         navigate("/");
       })
@@ -187,7 +185,7 @@ const Register = () => {
             </p>
           </div>
         </div>
-        <Toaster position="top-right" reverseOrder={false} />
+        <Toaster position="top-center" reverseOrder={false} />
       </div>
       <Footer />
     </>
