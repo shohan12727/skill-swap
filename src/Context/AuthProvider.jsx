@@ -1,6 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 
-const AuthProvider = () => {
+const AuthProvider = ({children}) => {
+
+
+    const [user, setUser] = useState()
+
+
     return (
         <div>
             
