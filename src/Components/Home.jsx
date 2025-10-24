@@ -3,6 +3,7 @@ import HeroSwiper from "./HeroSwiper";
 import Skills from "./Skills";
 import { useLoaderData } from "react-router";
 import AnimatedCardList from "./AnimatedCardList"; // Import the component
+import TopRatedProvider from "./TopRatedProvider";
 
 const Home = () => {
   const skills = useLoaderData();
@@ -28,6 +29,9 @@ const Home = () => {
         ))}
       </div>
       </section>
+      <div>
+        <TopRatedProvider></TopRatedProvider>
+      </div>
     </div>
   );
 };
