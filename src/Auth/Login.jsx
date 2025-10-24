@@ -7,7 +7,7 @@ import toast, { Toaster } from "react-hot-toast";
 import { EyeIcon, EyeOffIcon } from "lucide-react";
 
 const Login = () => {
-  const { logIn } = use(AuthContext);
+  const { logIn, setUser } = use(AuthContext);
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
 
@@ -20,8 +20,11 @@ const Login = () => {
       .then((userCredential) => {
         // Signed in
         const user = userCredential.user;
+       
         console.log(user);
+         setUser(user);
         toast.success("Login successfully!");
+        
         e.target.reset();
         setTimeout(() => {
           navigate("/");

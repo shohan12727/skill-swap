@@ -6,6 +6,7 @@ import About from "../Components/About";
 import Login from "../Auth/Login";
 import Register from "../Auth/Register";
 import SkillDetails from "../Pages/SkillDetails";
+import LoadingPage from "../Components/LoadingPage";
 
 export const router = createBrowserRouter([
   {
@@ -17,6 +18,7 @@ export const router = createBrowserRouter([
         index: true,
         Component: Home,
         loader: () => fetch("/skills.json"),
+        hydrateFallbackElement: <LoadingPage></LoadingPage>,
       },
       {
         path: "/about",
@@ -36,5 +38,6 @@ export const router = createBrowserRouter([
     path: "/skills-details/:id",
     Component: SkillDetails,
     loader: () => fetch("/skills.json"),
+    hydrateFallbackElement: <LoadingPage></LoadingPage>,
   },
 ]);

@@ -21,9 +21,12 @@ const Home = () => {
             skills like coding, yoga, or guitar with ratings and connections.
           </p>
         </div>
-        <AnimatedCardList items={skills} animationType="slideUp">
-          {(skill) => <Skills key={skill.skillId} skill={skill} />}
-        </AnimatedCardList>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {skills.map((skill) => (
+          <Skills key={skill.skillId} skill={skill} />
+        ))}
+      </div>
       </section>
     </div>
   );

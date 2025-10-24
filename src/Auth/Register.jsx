@@ -7,7 +7,7 @@ import toast, { Toaster } from "react-hot-toast";
 import { EyeIcon, EyeOffIcon } from "lucide-react";
 
 const Register = () => {
-  const { createUser } = use(AuthContext);
+  const { createUser, setUser } = use(AuthContext);
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
 
@@ -20,9 +20,19 @@ const Register = () => {
     console.log(name, photo, email, password);
     // createUser hosche eikhane
 
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/;
+
+    if(!passwordRegex.test(password)){
+      toast.error(
+        "Password must be at least 6 characters long and include both uppercase and lowercase letters."
+      );
+      return;
+    }
+
     createUser(email, password)
       .then((userCredential) => {
         const user = userCredential.user;
+        setUser(user);
         console.log(user);
         toast.success("Account created successfully!");
         e.target.reset();

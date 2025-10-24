@@ -1,7 +1,22 @@
 import { Link, NavLink } from "react-router";
 import logo from "../assets/logo.png";
+import { AuthContext } from "../Context/AuthContext";
+import { use } from "react";
+import toast, { Toaster } from "react-hot-toast";
 
 const Navbar = () => {
+  const { logOut, user } = use(AuthContext);
+
+  const handleLogOut = () => {
+    logOut()
+      .then(() => {
+        toast.success("Log out successfully");
+      })
+      .catch((error) => {
+        toast.error(error);
+      });
+  };
+
   const links = (
     <>
       <li>
@@ -36,9 +51,19 @@ const Navbar = () => {
 
       <div className="navbar-end">
         <div className="md:flex justify-center items-center gap-2 hidden">
-          <Link to="/login" className="btn text-black">
-            Login
-          </Link>
+          {user ? (
+            <button
+              onClick={handleLogOut}
+              className="btn bg-[#464098] text-white"
+            >
+              Log out
+            </button>
+          ) : (
+            <Link to="/login" className="btn text-black">
+              Login
+            </Link>
+          )}
+
           <Link to="/register" className="btn bg-[#464098] text-white text-md">
             Register
           </Link>
@@ -65,9 +90,19 @@ const Navbar = () => {
             className="menu menu-sm dropdown-content bg-base-100 rounded-box mt-11 w-52 p-2 shadow animate__fadeInDown"
           >
             {links}
-            <Link to="/login" className="btn text-black">
-              Login
-            </Link>
+            {user ? (
+              <button
+                onClick={handleLogOut}
+                className="btn bg-[#464098] text-white"
+              >
+                Log out
+              </button>
+            ) : (
+              <Link to="/login" className="btn text-black">
+                Login
+              </Link>
+            )}
+
             <Link
               to="/register"
               className="btn bg-[#464098] text-white text-md"
@@ -77,6 +112,7 @@ const Navbar = () => {
           </ul>
         </div>
       </div>
+      <Toaster position="top-right" reverseOrder={false} />
     </div>
   );
 };
