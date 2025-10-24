@@ -9,6 +9,7 @@ import SkillDetails from "../Pages/SkillDetails";
 import LoadingPage from "../Components/LoadingPage";
 import PrivateRoute from "./PrivateRoute";
 import Profile from "../Pages/Profile";
+import UpdateProfile from "../Pages/UpdateProfile";
 
 export const router = createBrowserRouter([
   {
@@ -34,6 +35,10 @@ export const router = createBrowserRouter([
           </PrivateRoute>
         ),
       },
+        {
+    path: "/update-profile",
+    Component: UpdateProfile,
+  },
     ],
   },
   {
@@ -55,4 +60,5 @@ export const router = createBrowserRouter([
     loader: () => fetch("/skills.json"),
     hydrateFallbackElement: <LoadingPage></LoadingPage>,
   },
+
 ]);

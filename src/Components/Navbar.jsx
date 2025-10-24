@@ -41,7 +41,7 @@ const Navbar = () => {
   );
 
   return (
-    <div className="navbar bg-base-100 shadow-sm ">
+    <div className="navbar w-11/12 mx-auto">
       <div className="navbar-start">
         <Link to="/" className="font-bold text-xl flex items-center gap-2">
           <img
