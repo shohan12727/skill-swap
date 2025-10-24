@@ -10,6 +10,7 @@ import LoadingPage from "../Components/LoadingPage";
 import PrivateRoute from "./PrivateRoute";
 import Profile from "../Pages/Profile";
 import UpdateProfile from "../Pages/UpdateProfile";
+import PasswordReset from "../Pages/PasswordReset";
 
 export const router = createBrowserRouter([
   {
@@ -35,10 +36,14 @@ export const router = createBrowserRouter([
           </PrivateRoute>
         ),
       },
-        {
-    path: "/update-profile",
-    Component: UpdateProfile,
-  },
+      {
+        path: "/update-profile",
+        Component: UpdateProfile,
+      },
+      {
+        path: "/password-reset",
+        Component: PasswordReset,
+      },
     ],
   },
   {
@@ -60,5 +65,4 @@ export const router = createBrowserRouter([
     loader: () => fetch("/skills.json"),
     hydrateFallbackElement: <LoadingPage></LoadingPage>,
   },
-
 ]);

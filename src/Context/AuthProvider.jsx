@@ -4,6 +4,7 @@ import {
   createUserWithEmailAndPassword,
   getAuth,
   onAuthStateChanged,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
@@ -41,6 +42,9 @@ const AuthProvider = ({ children }) => {
   const userUpdate = (updateData) => {
     return updateProfile(auth.currentUser, updateData);
   };
+  const passwordRest = (email) => {
+    return sendPasswordResetEmail(auth, email);
+  };
 
   useEffect(() => {
     const unSubscribe = onAuthStateChanged(auth, (currentUser) => {
@@ -64,6 +68,7 @@ const AuthProvider = ({ children }) => {
     logOut,
     googleSignIn,
     userUpdate,
+    passwordRest,
   };
 
   return <AuthContext value={authInfo}>{children}</AuthContext>;

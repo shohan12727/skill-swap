@@ -1,4 +1,4 @@
-import { use, useState } from "react";
+import { use, useState, useRef } from "react";
 import Navbar from "../Components/Navbar";
 import Footer from "../Components/Footer";
 import { Link, useNavigate } from "react-router";
@@ -10,6 +10,7 @@ const Login = () => {
   const { logIn, setUser, googleSignIn } = use(AuthContext);
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
+  const emailRef = useRef(null);
 
   const handleLogin = (e) => {
     e.preventDefault();
@@ -35,22 +36,23 @@ const Login = () => {
       });
   };
 
-    const handleSignInWithGoogle = () => {
+  const handleSignInWithGoogle = () => {
     googleSignIn()
       .then((result) => {
         const user = result.user;
         setUser(user);
-        toast.success(
-          `Welcome ${
-            user.displayName || "User"
-          }!`
-        );
+        toast.success(`Welcome ${user.displayName || "User"}!`);
         navigate("/");
       })
       .catch((error) => {
         const errorMessage = error.message;
         toast.error(`Google sign-in failed: ${errorMessage}`);
       });
+  };
+
+  const handleForgotPassword = () => {
+    const email = emailRef.current?.value || "";
+    navigate("/password-reset", { state: { email } });
   };
 
   return (
@@ -66,6 +68,7 @@ const Login = () => {
                 <div>
                   <label className="label mb-1">Email</label>
                   <input
+                    ref={emailRef}
                     name="email"
                     type="email"
                     className="input w-full"
@@ -96,7 +99,13 @@ const Login = () => {
                   </button>
                 </div>
                 <div className="text-right">
-                  <a className="link link-hover">Forgot password?</a>
+                  <button
+                    type="button"
+                    onClick={handleForgotPassword}
+                    className="link link-hover"
+                  >
+                    Forgot password?
+                  </button>
                 </div>
                 <button type="submit" className="btn btn-neutral w-full">
                   Login
@@ -110,9 +119,10 @@ const Login = () => {
               <hr className="grow border-t border-gray-300" />
             </div>
 
-            <button 
-             onClick={handleSignInWithGoogle}
-            className="btn bg-white text-black border-[#e5e5e5] w-full">
+            <button
+              onClick={handleSignInWithGoogle}
+              className="btn bg-white text-black border-[#e5e5e5] w-full"
+            >
               <svg
                 aria-label="Google logo"
                 width="16"
@@ -144,7 +154,7 @@ const Login = () => {
             </button>
 
             <p className="text-center font-bold mt-4">
-              Don’t Have An Account?{" "}
+              Don't Have An Account?{" "}
               <Link to={`/register`} className="text-[#464098] underline">
                 Register
               </Link>
