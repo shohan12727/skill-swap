@@ -1,8 +1,16 @@
 import Navbar from "../Components/Navbar";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import Footer from "../Components/Footer";
+import { use, useState } from "react";
+import { AuthContext } from "../Context/AuthContext";
+import toast, { Toaster } from "react-hot-toast";
+import { EyeIcon, EyeOffIcon } from "lucide-react";
 
 const Register = () => {
+  const { createUser } = use(AuthContext);
+  const navigate = useNavigate();
+  const [showPassword, setShowPassword] = useState(false);
+
   const handleRegister = (e) => {
     e.preventDefault();
     const name = e.target.name.value;
@@ -10,7 +18,22 @@ const Register = () => {
     const email = e.target.email.value;
     const password = e.target.password.value;
     console.log(name, photo, email, password);
-    
+    // createUser hosche eikhane
+
+    createUser(email, password)
+      .then((userCredential) => {
+        const user = userCredential.user;
+        console.log(user);
+        toast.success("Account created successfully!");
+        e.target.reset();
+        setTimeout(() => {
+          navigate("/");
+        }, 300);
+      })
+      .catch((error) => {
+        const errorMessage = error.message;
+        toast.error(errorMessage);
+      });
   };
   return (
     <>
@@ -29,6 +52,7 @@ const Register = () => {
                     type="text"
                     className="input w-full"
                     placeholder="Name"
+                    required
                   />
                 </div>
                 <div>
@@ -39,6 +63,7 @@ const Register = () => {
                     type="text"
                     className="input w-full"
                     placeholder="Photo-URL"
+                    required
                   />
                 </div>
                 <div>
@@ -49,17 +74,32 @@ const Register = () => {
                     type="email"
                     className="input w-full"
                     placeholder="Email"
+                    required
                   />
                 </div>
-                <div>
-                  {/* password */}
+                {/* password */}
+                <div className="relative">
                   <label className="label mb-1">Password</label>
                   <input
                     name="password"
-                    type="password"
-                    className="input w-full"
+                    type={showPassword ? "text" : "password"}
+                    className="input w-full focus:outline-none focus:ring-0"
                     placeholder="Password"
+                    required
                   />
+                  <button
+                    type="button"
+                    className="absolute right-3 top-[38px] text-gray-500"
+                    onClick={() => {
+                      setShowPassword(!showPassword);
+                    }}
+                  >
+                    {showPassword ? (
+                      <EyeOffIcon size={20}></EyeOffIcon>
+                    ) : (
+                      <EyeIcon size={20}></EyeIcon>
+                    )}
+                  </button>
                 </div>
                 <button type="submit" className="btn btn-neutral w-full">
                   Register
@@ -112,6 +152,7 @@ const Register = () => {
             </form>
           </div>
         </div>
+        <Toaster position="top-right" reverseOrder={false} />
       </div>
       <Footer />
     </>

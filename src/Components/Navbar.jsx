@@ -35,7 +35,7 @@ const Navbar = () => {
       </div>
 
       <div className="navbar-end">
-        <div className="flex justify-center items-center gap-2">
+        <div className="md:flex justify-center items-center gap-2 hidden">
           <Link to="/login" className="btn text-black">
             Login
           </Link>

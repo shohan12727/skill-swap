@@ -1,14 +1,36 @@
-import React from "react";
+import { use, useState } from "react";
 import Navbar from "../Components/Navbar";
 import Footer from "../Components/Footer";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
+import { AuthContext } from "../Context/AuthContext";
+import toast, { Toaster } from "react-hot-toast";
+import { EyeIcon, EyeOffIcon } from "lucide-react";
 
 const Login = () => {
+  const { logIn } = use(AuthContext);
+  const navigate = useNavigate();
+  const [showPassword, setShowPassword] = useState(false);
+
   const handleLogin = (e) => {
     e.preventDefault();
     const email = e.target.email.value;
     const password = e.target.password.value;
     console.log(email, password);
+    logIn(email, password)
+      .then((userCredential) => {
+        // Signed in
+        const user = userCredential.user;
+        console.log(user);
+        toast.success("Login successfully!");
+        e.target.reset();
+        setTimeout(() => {
+          navigate("/");
+        }, 300);
+      })
+      .catch((error) => {
+        const errorMessage = error.message;
+        toast.error(errorMessage);
+      });
   };
 
   return (
@@ -20,6 +42,7 @@ const Login = () => {
           <div className="card-body">
             <form onSubmit={handleLogin}>
               <fieldset className="space-y-4">
+                {/* email  */}
                 <div>
                   <label className="label mb-1">Email</label>
                   <input
@@ -29,14 +52,28 @@ const Login = () => {
                     placeholder="Email"
                   />
                 </div>
-                <div>
+                {/* password */}
+                <div className="relative">
                   <label className="label mb-1">Password</label>
                   <input
                     name="password"
-                    type="password"
-                    className="input w-full"
+                    type={showPassword ? "text" : "password"}
+                    className="input w-full focus:outline-none focus:ring-0"
                     placeholder="Password"
                   />
+                  <button
+                    type="button"
+                    className="absolute right-3 top-[38px] text-gray-500"
+                    onClick={() => {
+                      setShowPassword(!showPassword);
+                    }}
+                  >
+                    {showPassword ? (
+                      <EyeOffIcon size={20}></EyeOffIcon>
+                    ) : (
+                      <EyeIcon size={20}></EyeIcon>
+                    )}
+                  </button>
                 </div>
                 <div className="text-right">
                   <a className="link link-hover">Forgot password?</a>
@@ -92,6 +129,7 @@ const Login = () => {
             </form>
           </div>
         </div>
+        <Toaster position="top-right" reverseOrder={false} />
       </div>
       <Footer />
     </>
