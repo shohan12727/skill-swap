@@ -30,6 +30,13 @@ const Navbar = () => {
           About
         </NavLink>
       </li>
+     {
+      user ?  <li>
+        <NavLink to="/profile" className="px-4 py-2 ">
+          Profile
+        </NavLink>
+      </li> : ""
+     }
     </>
   );
 

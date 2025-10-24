@@ -8,6 +8,7 @@ import Register from "../Auth/Register";
 import SkillDetails from "../Pages/SkillDetails";
 import LoadingPage from "../Components/LoadingPage";
 import PrivateRoute from "./PrivateRoute";
+import Profile from "../Pages/Profile";
 
 export const router = createBrowserRouter([
   {
@@ -24,6 +25,14 @@ export const router = createBrowserRouter([
       {
         path: "/about",
         Component: About,
+      },
+      {
+        path: "/profile",
+        element: (
+          <PrivateRoute>
+            <Profile></Profile>
+          </PrivateRoute>
+        ),
       },
     ],
   },
