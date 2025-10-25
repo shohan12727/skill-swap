@@ -6,11 +6,11 @@
 
 @import "tailwindcss";
 @plugin "daisyui";
-@import 'animate.css';
+@import "animate.css";
 
 
- .active {
-  background-color: #002855; 
+.active {
+  background-color: #002855;
   color: white;
   font-weight: bold;
 }

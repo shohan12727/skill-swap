@@ -21,7 +21,7 @@ const ErrorPath = () => {
           The page you are looking for is not available.
         </p>
         <div className="flex justify-center items-center my-5">
-          <Link to='/' className="btn text-white bg-gradient-to-r from-[#632EE3] to-[#9F62F2]">
+          <Link to='/' className="btn text-white bg-linear-to-r from-[#632EE3] to-[#9F62F2]">
             Go Back!
           </Link>
         </div>

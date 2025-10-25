@@ -81,4 +81,5 @@ The goal of **SkillSwap** is to create a community-driven platform where people 
 
 ## 🔐 Environment Variables  
 All Firebase configuration keys are securely stored in `.env` files.  
-Example:  
+
+### 2200 + lines of organized code
