@@ -8,7 +8,7 @@ An interactive platform that allows individuals to offer, learn, and exchange sk
 ## 🚀 Live Demo  
 🔗 **Live Site:** https://skill-swap001.netlify.app/
 ---
-💻 **GitHub Repository:** https://github.com/programming-hero-web-course2/b12-a9-firesheild-shohan12727
+💻 **GitHub Repository:** https://github.com/shohan12727/skill-swap
 ---
 
 ## 🎯 Project Purpose  
